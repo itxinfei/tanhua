@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>心飞交友 · XinFei Dating — 自托管陌生人社交平台</title>
+<meta name="description" content="心飞交友 xfjy：陌生人社交平台，自托管部署。匹配、圈子、短视频、IM、会员、内容审核都在里面；IM 与音视频用开源方案，不按连接数付授权费。">
+<link rel="icon" href="banner.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <div class="nav-logo">心飞交友 <span class="nav-logo-sub">XINFEI DATING</span></div>
+    <nav class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#recommend">推荐与安全</a>
+      <a href="#architecture">架构与端口</a>
+      <a href="#status">现状</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary" href="https://gitee.com/itxinfei/xfjy">Gitee 仓库</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="badges">
+        <span class="tag">Spring Boot 4.0.10</span>
+        <span class="tag">JDK 25</span>
+        <span class="tag">WuKongIM · LiveKit</span>
+        <span class="tag">Apache-2.0</span>
+      </div>
+      <h1>匹配、圈子、短视频、IM、会员、内容审核都在里面</h1>
+      <p class="lead">陌生人社交平台，自托管部署。IM 和音视频用的都是开源方案，连接数取决于自己的机器，不按连接数付授权费。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://gitee.com/itxinfei/xfjy">查看源码</a>
+        <a class="btn btn-outline" href="#license">许可与商业支持</a>
+      </div>
+      <div class="stats">
+        <div><div class="num">12</div><div class="lab">微服务模块</div></div>
+        <div><div class="num">13</div><div class="lab">端统一输出</div></div>
+        <div><div class="num">6</div><div class="lab">核心域服务</div></div>
+        <div><div class="num">5 层</div><div class="lab">推荐召回漏斗</div></div>
+      </div>
+    </div>
+    <figure class="hero-shot">
+      <img src="banner.png" alt="心飞交友 banner：资料认证 · 心动匹配 · 私信聊天 · 会员增值">
+      <figcaption>移动端 App 与运营后台都是跑起来之后截的，不是设计稿。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">FEATURES</span>
+      <h2>核心亮点</h2>
+      <p>从滑卡匹配到内容审核，一条社交链路的关键节点都有落点。</p>
+    </div>
+    <div class="card-grid three">
+      <div class="card">
+        <h3>探花匹配</h3>
+        <p>左滑跳过、右滑喜欢、超级喜欢；互相喜欢就弹「It's a Match!」，同时建 IM 好友关系并推匹配消息。</p>
+      </div>
+      <div class="card">
+        <h3>即时通讯</h3>
+        <p>WuKongIM 自托管长连接，按自己的机器给连接数；LiveKit SFU 已就绪，1v1 通话接口在 P3。</p>
+      </div>
+      <div class="card">
+        <h3>推荐</h3>
+        <p>5 层召回漏斗，双塔向量召回，再叠一层 Neo4j 二度好友。</p>
+      </div>
+      <div class="card">
+        <h3>内容安全</h3>
+        <p>文本走 DFA 敏感词，图视先发后审；三级定级，词库改完不用重启。</p>
+      </div>
+      <div class="card">
+        <h3>附近的人</h3>
+        <p>ES geo 500km 召回，实测 &lt;50ms。</p>
+      </div>
+      <div class="card">
+        <h3>一套代码 13 端</h3>
+        <p>H5、App、各平台小程序、鸿蒙、快应用。</p>
+      </div>
+      <div class="card">
+        <h3>会员</h3>
+        <p>套餐、支付订单、收入统计，一条链路走完。</p>
+      </div>
+      <div class="card">
+        <h3>短视频</h3>
+        <p>上下滑的视频流，手势和抖音一致。</p>
+      </div>
+      <div class="card">
+        <h3>审核工作台</h3>
+        <p>A 通过、R 驳回；人工处理时联动自动下架。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="recommend">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">RECOMMEND &amp; SAFETY</span>
+      <h2>推荐引擎与内容安全</h2>
+      <p>推荐是一条可训练的管线，内容安全是独立的一层，都不散在各业务里。</p>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>双塔训练管线</h3>
+        <ul>
+          <li>特征工程：用户行为日志出 (user, liked_user, score) 三元组</li>
+          <li>模型训练：PyTorch 权重共享对称双塔 + BPR Loss，出 64 维 L2 归一化向量</li>
+          <li>权重导出：ONNX + numpy 序列</li>
+          <li>在线落地：Qdrant upsert，pointId = userId，免映射检索</li>
+          <li>离线验证：<code>--mock</code> 模式不依赖外部服务跑一遍</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>内容安全</h3>
+        <ul>
+          <li>文本、图片、视频三条链路都过 <code>ContentReviewService</code></li>
+          <li>结果落 <code>tb_review</code>，人工审核在后台工作台接着处理</li>
+          <li>DFA 自动机支持多音字、繁简、字符混淆</li>
+          <li>三级定级：直接拒、星号替换、进人工队列，词库热刷新</li>
+          <li>敏感词引擎 houbb/sensitive-word</li>
+        </ul>
+      </div>
+    </div>
+    <div class="notice">
+      推荐与图能力默认关：<code>xfjy.qdrant.enabled=false</code>、<code>NEO4J_ENABLED=false</code>，不可用时自动降级回原召回链路。训练和权重导出已经能跑通，线上候选仍由原来的召回链路产出。
+    </div>
+  </div>
+</section>
+
+<section class="section" id="architecture">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">ARCHITECTURE</span>
+      <h2>技术选型与服务端口</h2>
+      <p>一套对外网关加六个核心域服务，中间件按常驻容器算共 12 个（不含一次性任务）。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>领域</th><th>选型</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>后端框架</td><td>Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1</td></tr>
+          <tr><td>微服务生态</td><td>Spring Cloud Alibaba 2025.1，Nacos 3.x 只做服务发现</td></tr>
+          <tr><td>服务网关</td><td>Spring Cloud Gateway（WebFlux），对外只开 8090</td></tr>
+          <tr><td>认证鉴权</td><td>Sa-Token 1.46.0 + 自研拦截器链</td></tr>
+          <tr><td>持久层</td><td>MyBatis-Plus 3.5.17 + MySQL 8.0</td></tr>
+          <tr><td>文档数据库</td><td>MongoDB 7 + spring-data-mongodb</td></tr>
+          <tr><td>搜索引擎</td><td>Elasticsearch 9.4.5，<code>附近的人</code>走 geo 查询</td></tr>
+          <tr><td>缓存</td><td>Redis 8.10.3 + Spring Cache + Lettuce</td></tr>
+          <tr><td>消息队列</td><td>RocketMQ 5.3.1</td></tr>
+          <tr><td>对象存储</td><td>MinIO（S3 兼容）</td></tr>
+          <tr><td>即时通讯</td><td>WuKongIM（自托管 WS 长连接）+ LiveKit SFU（WebRTC）</td></tr>
+          <tr><td>向量 / 图数据库</td><td>Qdrant（纯 REST）+ Neo4j 5.x（Bolt 原生驱动）</td></tr>
+          <tr><td>AI 模型</td><td>PyTorch 双塔（权重共享 + BPR Loss + L2 归一化）</td></tr>
+          <tr><td>前端</td><td><code>xfjy-app</code> uni-app + Vue 3.5（13 端）；<code>xfjy-admin</code> Vue 3.5 + TS + Element Plus 2.14 + ECharts 6 + Vite 8</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>服务</th><th>端口</th><th>职责</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>xfjy-gateway</code></td><td>8090</td><td>对外：路由 + 限流 + 跨域 + InternalToken 透传</td></tr>
+          <tr><td><code>xfjy-server</code></td><td>18081</td><td>BFF 编排 + 推荐评分 + Qdrant + Neo4j</td></tr>
+          <tr><td><code>xfjy-sso</code></td><td>18080</td><td>Sa-Token 认证</td></tr>
+          <tr><td><code>xfjy-user-service</code></td><td>18090</td><td>用户关系 CRUD</td></tr>
+          <tr><td><code>xfjy-match-service</code></td><td>18082</td><td>探花匹配评分</td></tr>
+          <tr><td><code>xfjy-circle-service</code></td><td>18084</td><td>圈子动态发布 → RocketMQ</td></tr>
+          <tr><td><code>xfjy-video-service</code></td><td>18085</td><td>小视频流 → RocketMQ</td></tr>
+          <tr><td><code>xfjy-message-service</code></td><td>18086</td><td>WuKongIM Token + LiveKit Token</td></tr>
+          <tr><td><code>xfjy-pay-service</code></td><td>18089</td><td>VIP 权益 CRUD</td></tr>
+          <tr><td><code>xfjy-recommend</code></td><td>18087</td><td>MQ 消费者 + 推荐评分（不走网关）</td></tr>
+          <tr><td><code>xfjy-elasticsearch</code></td><td>18088</td><td>ES HTTP 检索接口（不走网关）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="notice">
+      当前 <code>deploy/docker-compose.app.yml</code> 是内网开发 / 测试编排，所有端口都映射到宿主机；生产要收敛成只有 <strong>8090</strong> 对外，域服务只走容器网络。管理后台 <code>http://localhost:5174</code>，C 端 H5 <code>http://localhost:5173</code>。
+    </div>
+  </div>
+</section>
+
+<section class="section" id="status">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">STATUS</span>
+      <h2>路线图现状</h2>
+      <p>P1 核心社交闭环已完成，P2 推荐增强进行中，P3 / P4 未开始。</p>
+    </div>
+    <div class="flow">
+      <li>P1 核心社交闭环<span>已完成</span></li>
+      <li>P2 推荐增强<span>进行中</span></li>
+      <li>P3 实时音视频<span>未开始</span></li>
+      <li>P4 运营增长<span>未开始</span></li>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>P1 已完成</h3>
+        <p>探花匹配 · 圈子动态 · 短视频 · 即时通讯 · VIP 权益 · 内容审核，六个核心域服务与 13 端输出。</p>
+      </div>
+      <div class="card">
+        <h3>P2 进行中</h3>
+        <p>Qdrant 向量召回 + Neo4j 二度好友，开关可控，不可用时自动降级。</p>
+      </div>
+      <div class="card">
+        <h3>P3 / P4 未开始</h3>
+        <p>P3：LiveKit SFU 已就位，1v1 通话接口还没接。P4：活动中心 · 裂变拉新 · 看板增强 · 小程序上架。</p>
+      </div>
+      <div class="card" id="license">
+        <h3>许可：Apache-2.0</h3>
+        <p>代码是 Apache-2.0，谁都能拿去商用。项目不卖授权，卖的是落地：部署协助、二次开发、私有化交付，走 Issue 或邮件。归属声明见 NOTICE。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>
+      仓库：<a href="https://gitee.com/itxinfei/xfjy">gitee.com/itxinfei/xfjy</a>
+      　需求文档索引见 <code>docs/需求文档/00-需求文档导航总纲.md</code>
+    </div>
+    <div>作者：心飞为你飞（itxinfei） · Apache-2.0</div>
+  </div>
+</footer>
+
+</body>
+</html>
